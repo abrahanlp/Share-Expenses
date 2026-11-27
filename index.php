@@ -124,7 +124,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $htpasswd_file = __DIR__ . '/.htpasswd';
             
             // Hash the new password and write it to the file
-            $hash = password_hash($new_password, PASSWORD_BCRYPT);
+            // This hash stop working on Hostinger suddenly
+            //$hash = password_hash($new_password, PASSWORD_BCRYPT);
+            $hash = generate_htpasswd_apr1($new_password);
             file_put_contents($htpasswd_file, $new_username . ':' . $hash . "\n");
             
             // Redirecting will immediately trigger a 401 Unauthorized prompt in the browser 

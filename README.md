@@ -69,7 +69,10 @@ The application is divided into three main sections, accessible via the top navi
 Because this application handles personal financial data, it includes a robust, zero-configuration security model designed to keep your data completely private from both malicious actors and search engines.
 
 1.  **Auto-Generated HTTP Basic Authentication:**
-    *   On its first run, `index.php` checks for an `.htpasswd` file. If missing, it generates one using secure **Bcrypt password hashing**—a cryptographic standard supported by Apache.
+    *   On its first run, `index.php` checks for an `.htpasswd` file. If missing, it generates ~~one using secure **Bcrypt password hashing**—a cryptographic standard supported by Apache~~. 
+        - [_Bcrypt_](https://en.wikipedia.org/wiki/Bcrypt) stops working on a _Hostinger_ server, while it is working normally on a _Windows 11_ machine with _XAMPP_. The hash generator was moved to a PHP function embbeded on `settings.php` with a [**APR1**] hash system.
+        - **APR1** seems to be less secure as it rely on MD5, but will be the secure system until newer methods could be used.
+
     *   It also generates an `.htaccess` file, locking the entire directory at the server level. Before a browser can even load the PHP code, it must pass this server-level password prompt.
 2.  **Database Protection:**
     *   The `.htaccess` file includes the rule `RedirectMatch 403 \.db$`. This ensures that even if someone guesses the URL of your SQLite database file, the server will block them from downloading it.
